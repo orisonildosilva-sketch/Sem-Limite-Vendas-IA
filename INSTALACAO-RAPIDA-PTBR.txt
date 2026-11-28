@@ -1,0 +1,14 @@
+SEM LIMITE VENDAS IA — CLOUD EDITION
+
+Não instala no Windows. É um sistema web online.
+
+1) Criar projeto Supabase.
+2) Executar supabase/migrations/0001_initial_schema.sql no SQL Editor.
+3) Criar primeiro usuário em Authentication > Users e promover o perfil para admin (ver README).
+4) Preencher docs/config.js com Project URL + publishable/anon key.
+5) Publicar docs/ pelo GitHub Pages (Settings > Pages).
+6) Instalar Supabase CLI, fazer login, linkar projeto e implantar as três Edge Functions.
+7) Configurar OPENAI_API_KEY, META_ACCESS_TOKEN, META_PHONE_NUMBER_ID, META_VERIFY_TOKEN, META_APP_SECRET e META_GRAPH_VERSION como Supabase Secrets.
+8) Configurar o webhook no painel Meta e assinar o evento messages.
+
+Consulte README.md para todos os comandos, segurança e testes. Não coloque chaves secretas no GitHub.
