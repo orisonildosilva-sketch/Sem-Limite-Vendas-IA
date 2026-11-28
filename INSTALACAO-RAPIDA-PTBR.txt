@@ -12,3 +12,13 @@ Não instala no Windows. É um sistema web online.
 8) Configurar o webhook no painel Meta e assinar o evento messages.
 
 Consulte README.md para todos os comandos, segurança e testes. Não coloque chaves secretas no GitHub.
+
+ATUALIZACAO COMERCIAL 2.0
+1. Envie o conteúdo atualizado de docs/ para a pasta docs/ do repositório GitHub, mantendo config.js com a URL e a chave pública do seu Supabase.
+2. Envie supabase/migrations/0002_commercial_modules.sql para a pasta correspondente no repositório.
+3. Antes de executar a migração, confirme que 0001_initial_schema.sql já foi aplicado no projeto Supabase e faça backup.
+4. No Supabase SQL Editor, execute 0002_commercial_modules.sql uma única vez.
+5. O frontend atualizado inclui Equipe (consulta), Metas, Comissões e Funil. Para criar usuários e alterar papéis, use Supabase Authentication e a tabela profiles.
+6. Após o commit, aguarde GitHub Actions/GitHub Pages concluir e atualize o navegador com Ctrl+F5.
+
+IMPORTANTE: esta versão ainda requer teste no seu projeto Supabase real. A exibição de dados e as operações dependem da migração 0002, das credenciais em docs/config.js e das políticas RLS. Não coloque chaves secretas no GitHub.
