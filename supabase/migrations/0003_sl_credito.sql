@@ -82,6 +82,10 @@ begin
 end;
 $;
 
+create policy "staff read own credit assessments"
+on public.credit_assessments for select to authenticated
+using (public.is_staff() and requested_by = auth.uid());
+
 drop trigger if exists credit_assessments_audit on public.credit_assessments;
 create trigger credit_assessments_audit
 after insert or update or delete on public.credit_assessments
