@@ -13,6 +13,9 @@
 - As Edge Functions de IA e WhatsApp precisam ser implantadas e receber secrets no Supabase.
 - Não publicar a branch DEV como produção nem alterar `main` sem autorização específica.
 
+## Roteiro detalhado
+Consulte `docs/SUPABASE_HOMOLOGACAO.md` para os comandos SQL de conferência, criação do primeiro administrador, deploy das Edge Functions, configuração de secrets, webhook Meta e testes de homologação.
+
 ## Ordem segura de ativação
 1. Projeto Supabase DEV criado: `sem-limite-vendas-ia` (`fblkpxybmquiegaicgv`). Confirmar que este projeto é exclusivo para desenvolvimento antes de aplicar as migrações.
 2. Project URL e Publishable Key configuradas em `docs/config.js` na branch DEV. A chave pública pode ficar no frontend; nunca colocar `service_role`, senha do banco, token Meta ou chave OpenAI em arquivos públicos.
