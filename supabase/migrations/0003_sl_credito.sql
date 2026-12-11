@@ -58,6 +58,35 @@ with check (
   and result_summary is null
 );
 
+create or replace function public.audit_credit_assessment_changes()
+returns trigger
+language plpgsql
+security definer
+set search_path = public
+as $
+begin
+  if tg_op = 'INSERT' then
+    insert into public.audit_logs(actor_id, action, table_name, record_id, new_data)
+    values (auth.uid(), 'INSERT', 'credit_assessments', new.id, to_jsonb(new));
+    return new;
+  elsif tg_op = 'UPDATE' then
+    insert into public.audit_logs(actor_id, action, table_name, record_id, old_data, new_data)
+    values (auth.uid(), 'UPDATE', 'credit_assessments', new.id, to_jsonb(old), to_jsonb(new));
+    return new;
+  elsif tg_op = 'DELETE' then
+    insert into public.audit_logs(actor_id, action, table_name, record_id, old_data)
+    values (auth.uid(), 'DELETE', 'credit_assessments', old.id, to_jsonb(old));
+    return old;
+  end if;
+  return null;
+end;
+$;
+
+drop trigger if exists credit_assessments_audit on public.credit_assessments;
+create trigger credit_assessments_audit
+after insert or update or delete on public.credit_assessments
+for each row execute function public.audit_credit_assessment_changes();
+
 comment on table public.credit_assessments is
 'Pedidos internos de análise de crédito. Acesso de leitura e revisão restrito a administradores/gestores; vendedores só podem registrar solicitações com consentimento.';
 
