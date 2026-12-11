@@ -8,7 +8,26 @@ const money=v=>Number(v||0).toLocaleString('pt-BR',{style:'currency',currency:'B
 function note(t){$('#notice').textContent=t;$('#notice').classList.remove('hidden');setTimeout(()=>$('#notice').classList.add('hidden'),6500)}
 function showLogin(){ $('#login').classList.remove('hidden');$('#app').classList.add('hidden') }
 function showApp(){ $('#login').classList.add('hidden');$('#app').classList.remove('hidden');$('#email').textContent=user?.email||'' }
-async function load(){const tables=['leads','customers','plans','profiles','sales_goals','commissions'];for(const t of tables){let {data,error}=await db.from(t).select('*').order('created_at',{ascending:false}).limit(500);if(error){if(['sales_goals','commissions'].includes(t)){cache[t==='sales_goals'?'goals':t]=[];continue}throw error}cache[t==='sales_goals'?'goals':t]=data||[]}const {data:creditRows,error:creditError}=await db.from('credit_assessments').select('*').order('created_at',{ascending:false}).limit(300);cache.creditAssessments=creditError?[]:(creditRows||[]);render()}
+async function load(){
+  const tables=[
+    ['leads','leads',500],
+    ['customers','customers',500],
+    ['plans','plans',500],
+    ['profiles','profiles',500],
+    ['sales_goals','goals',500],
+    ['commissions','commissions',500],
+    ['credit_assessments','creditAssessments',300]
+  ];
+  for(const [table,key,limit] of tables){
+    const {data,error}=await db.from(table).select('*').order('created_at',{ascending:false}).limit(limit);
+    if(error){
+      const detail=error.message||'erro desconhecido';
+      throw new Error(`Falha ao carregar ${table}: ${detail}. Confira se as migrações foram aplicadas e as permissões RLS estão corretas.`);
+    }
+    cache[key]=data||[];
+  }
+  render();
+}
 function metric(label,val,sub='',icon='•'){return `<article class="card metric"><div class="metric-head"><span>${label}</span><i>${icon}</i></div><strong>${val}</strong><small>${sub}</small></article>`}
 function table(headers,rows){return `<div class="table-wrap"><table><thead><tr>${headers.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${rows||'<tr><td colspan="8" class="empty">Nenhum registro encontrado</td></tr>'}</tbody></table></div>`}
 function render(){ $('#title').textContent=names[page];document.querySelectorAll('#nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===page));const leads=cache.leads,sales=leads.filter(x=>x.status==='vendido'),open=leads.filter(x=>!['vendido','perdido'].includes(x.status));let html='';
