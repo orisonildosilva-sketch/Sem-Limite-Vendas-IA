@@ -63,7 +63,7 @@ returns trigger
 language plpgsql
 security definer
 set search_path = public
-as $
+as $audit$
 begin
   if tg_op = 'INSERT' then
     insert into public.audit_logs(actor_id, action, table_name, record_id, new_data)
@@ -80,7 +80,7 @@ begin
   end if;
   return null;
 end;
-$;
+$audit$;
 
 create policy "staff read own credit assessments"
 on public.credit_assessments for select to authenticated
