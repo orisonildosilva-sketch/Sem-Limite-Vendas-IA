@@ -9,13 +9,14 @@ Frontend web para GitHub Pages, autenticação e dados no Supabase, com Edge Fun
 - `supabase/migrations/`: esquema inicial, módulos comerciais e SL Crédito.
 - `supabase/functions/`: endpoints protegidos de IA e WhatsApp.
 
-## Publicação
-1. Preserve o `config.js` do seu projeto atual e configure nele a URL e a chave pública (publishable/anon) do Supabase.
-2. Envie o conteúdo desta pasta para a raiz do repositório GitHub.
-3. Em Settings > Pages, publique a branch `main`, pasta `/docs`.
-4. No Supabase, confirme que a migração `0001_initial_schema.sql` já foi aplicada.
-5. Faça backup do banco e aplique `0002_commercial_modules.sql` pelo SQL Editor.
-6. Configure os secrets das Edge Functions no Supabase; nunca os coloque no frontend.
+## Implantação e homologação
+1. Trabalhe primeiro na branch `dev/ixc-integration`; não publique a branch `main` nesta etapa.
+2. Crie um projeto Supabase separado para DEV e configure `docs/config.js` apenas com Project URL e chave pública (publishable/anon).
+3. Aplique as migrações em ordem: `0001_initial_schema.sql`, `0002_commercial_modules.sql` e `0003_sl_credito.sql`.
+4. Crie o usuário administrador inicial e confira o papel em `profiles`.
+5. Implante as Edge Functions e configure os secrets no painel Supabase.
+6. Siga `docs/DEPLOYMENT_DEV.md` e `docs/TESTES_HOMOLOGACAO_DEV.md` para validar o ambiente.
+7. Só publique produção após homologação e autorização explícita.
 
 ## Observações importantes
 - Este pacote é uma versão de desenvolvimento ampliada, não homologada em produção.
