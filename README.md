@@ -6,7 +6,7 @@ Frontend web para GitHub Pages, autenticação e dados no Supabase, com Edge Fun
 - `docs/`: aplicação web publicada pelo GitHub Pages.
 - `docs/js/app.js`: navegação e operações conectadas ao Supabase.
 - `docs/css/style.css`: interface responsiva.
-- `supabase/migrations/`: esquema inicial e módulos comerciais adicionais.
+- `supabase/migrations/`: esquema inicial, módulos comerciais e SL Crédito.
 - `supabase/functions/`: endpoints protegidos de IA e WhatsApp.
 
 ## Publicação
@@ -23,3 +23,4 @@ Frontend web para GitHub Pages, autenticação e dados no Supabase, com Edge Fun
 - A migração 0002 acrescenta metas, comissões, atividades, etapas e auditoria inicial.
 - A interface usa operações reais do Supabase para leads, clientes, planos, metas e comissões. A experiência WhatsApp/IA depende de Edge Functions implantadas e secrets válidos.
 - Faça homologação com usuários e dados de teste antes de cadastrar dados reais.
+\n## SL Crédito (DEV)\n- Solicitações internas com consentimento expresso registrado.\n- Leitura, parecer e revisão restritos a administradores/gestores por RLS.\n- Não consulta Serasa nem qualquer birô automaticamente; não armazena CPF ou documentos neste módulo inicial.\n- A migração `0003_sl_credito.sql` depende de `0001` e `0002`.\n
