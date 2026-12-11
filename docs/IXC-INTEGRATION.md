@@ -16,7 +16,7 @@ Status: desenvolvimento / não homologado. Esta documentação não habilita gra
 Criar no IXC um grupo exclusivo para integração e um usuário API exclusivo, com permissões mínimas. Liberar somente os IPs de saída do serviço de integração. A documentação oficial IXC exige Basic Auth, token gerado para usuário com acesso à API, permissões no grupo e liberação de IP.
 
 Configurar somente em Supabase Edge Function Secrets (nunca no GitHub ou frontend):
-- IXC_BASE_URL: origem HTTPS do IXC, sem /webservice/v1 no final.
+- IXC_BASE_URL: https://100limitetelecom.com.br (confirmado pelo endereço de login informado; a API ainda precisa de teste autenticado).
 - IXC_API_USERNAME: usuário dedicado da integração.
 - IXC_API_TOKEN: token de acesso gerado pelo IXC.
 - IXC_API_TIMEOUT_MS: timeout opcional.
@@ -71,4 +71,4 @@ A documentação de referência não substitui a documentação habilitada na in
 
 ## Próxima informação necessária
 
-Informar apenas o domínio/base URL do IXC (ex.: https://ixc.seudominio.com.br). O token deve ser criado e configurado diretamente nos Secrets do Supabase, nunca compartilhado no chat.
+Base URL informada: https://100limitetelecom.com.br. A tela /app/login não é o endpoint da API. Próximo passo: validar acesso autenticado a /webservice/v1 com usuário/token de integração e IP liberado. O token deve ser criado e configurado diretamente nos Secrets do Supabase, nunca compartilhado no chat.
