@@ -8,14 +8,14 @@
 
 ## Estado atual
 - A aplicação e os módulos comerciais estão no repositório.
-- `docs/config.js` ainda contém placeholders; não há URL nem chave pública do Supabase configuradas.
+- `docs/config.js` está configurado para o projeto Supabase DEV `fblkpxybmquiegaicgv` com a Publishable Key fornecida.
 - As migrações SQL existem, mas ainda não foram aplicadas a um projeto Supabase.
 - As Edge Functions de IA e WhatsApp precisam ser implantadas e receber secrets no Supabase.
 - Não publicar a branch DEV como produção nem alterar `main` sem autorização específica.
 
 ## Ordem segura de ativação
-1. Criar o projeto Supabase em uma conta controlada pela Sem Limite.
-2. Copiar Project URL e Publishable/anon key para a configuração do frontend. A chave pública pode ficar no frontend; nunca colocar `service_role`, senha do banco, token Meta ou chave OpenAI em arquivos públicos.
+1. Projeto Supabase DEV criado: `sem-limite-vendas-ia` (`fblkpxybmquiegaicgv`). Confirmar que este projeto é exclusivo para desenvolvimento antes de aplicar as migrações.
+2. Project URL e Publishable Key configuradas em `docs/config.js` na branch DEV. A chave pública pode ficar no frontend; nunca colocar `service_role`, senha do banco, token Meta ou chave OpenAI em arquivos públicos.
 3. Aplicar em ordem as migrações `0001_initial_schema.sql`, `0002_commercial_modules.sql` e `0003_sl_credito.sql`, revisando o SQL e usando um projeto novo de DEV.
 4. Criar o primeiro usuário pelo Supabase Auth e promover o perfil inicial a administrador pelo procedimento documentado na migração 0001.
 5. Implantar as Edge Functions e configurar secrets exclusivamente no painel/ambiente seguro do Supabase. Para WhatsApp, cadastrar também a URL pública da função `whatsapp-webhook` e o token de verificação correspondente no Meta for Developers.
